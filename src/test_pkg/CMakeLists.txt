@@ -15,6 +15,7 @@ find_package(rosidl_default_generators REQUIRED)
 find_package(sensor_msgs REQUIRED)
 find_package(tf2 REQUIRED)
 find_package(tf2_ros REQUIRED)
+find_package(turtlesim REQUIRED)
 
 rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/Num.msg"
@@ -44,6 +45,9 @@ add_executable(client_mul src/mul_3_ints_client.cpp)
 add_executable(rotate_publisher src/rotate_publisher.cpp)
 add_executable(wall_follower src/wall_follower.cpp)
 add_executable(turtlebot3_tf_monitor src/turtlebot3_tf_monitor.cpp)
+add_executable(turtle_spawn src/turtle_spawn.cpp)
+add_executable(turtle_tf2_broadcaster src/turtle_tf2_broadcaster.cpp)
+add_executable(turtle_tf2_listener src/turtle_tf2_listener.cpp)
 
 ament_target_dependencies(hello_world_node rclcpp)
 ament_target_dependencies(hello_world_1Hz rclcpp)
@@ -62,6 +66,9 @@ ament_target_dependencies(client_mul rclcpp example_interfaces)
 ament_target_dependencies(rotate_publisher rclcpp geometry_msgs)
 ament_target_dependencies(wall_follower rclcpp geometry_msgs sensor_msgs)
 ament_target_dependencies(turtlebot3_tf_monitor rclcpp geometry_msgs tf2 tf2_ros)
+ament_target_dependencies(turtle_spawn rclcpp turtlesim)
+ament_target_dependencies(turtle_tf2_broadcaster rclcpp tf2 tf2_ros turtlesim geometry_msgs)
+ament_target_dependencies(turtle_tf2_listener rclcpp tf2 tf2_ros geometry_msgs)
 
 target_link_libraries(laser_subscriber "${cpp_typesupport_target}")
 target_link_libraries(laser_publisher "${cpp_typesupport_target}")
@@ -87,10 +94,13 @@ install(TARGETS client_mul DESTINATION lib/${PROJECT_NAME})
 install(TARGETS rotate_publisher DESTINATION lib/${PROJECT_NAME})
 install(TARGETS wall_follower DESTINATION lib/${PROJECT_NAME})
 install(TARGETS turtlebot3_tf_monitor DESTINATION lib/${PROJECT_NAME})
+install(TARGETS turtle_spawn DESTINATION lib/${PROJECT_NAME})
+install(TARGETS turtle_tf2_broadcaster DESTINATION lib/${PROJECT_NAME})
+install(TARGETS turtle_tf2_listener DESTINATION lib/${PROJECT_NAME})
 
 install(PROGRAMS scripts/hello.py DESTINATION lib/${PROJECT_NAME})
 
-install(DIRECTORY launch DESTINATION share/${PROJECT_NAME})
+install(DIRECTORY launch map rviz param DESTINATION share/${PROJECT_NAME})
 
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)

@@ -1,0 +1,11 @@
+<launch>
+    <node name="sim" pkg="turtlesim" exec="turtlesim_node" output="screen" />
+    <node name="turtle_spawner" pkg="test_pkg" exec="turtle_spawn" output="screen" launch-prefix="bash -c 'sleep 2.0; $0 $@' " />
+    <node name="turtle_tf_broadcaster_1" pkg="test_pkg" exec="turtle_tf2_broadcaster" output="screen">
+        <param name="turtle" value="turtle1" />
+    </node>
+    <node name="turtle_tf_broadcaster_2" pkg="test_pkg" exec="turtle_tf2_broadcaster" output="screen">
+        <param name="turtle" value="turtle2" />
+    </node>
+    <node name="turtle_tf_listener" pkg="test_pkg" exec="turtle_tf2_listener" output="screen" />
+</launch>
