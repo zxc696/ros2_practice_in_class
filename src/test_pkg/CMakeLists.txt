@@ -16,6 +16,8 @@ find_package(sensor_msgs REQUIRED)
 find_package(tf2 REQUIRED)
 find_package(tf2_ros REQUIRED)
 find_package(turtlesim REQUIRED)
+find_package(rclcpp_action REQUIRED)
+find_package(nav2_msgs REQUIRED)
 
 rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/Num.msg"
@@ -48,6 +50,7 @@ add_executable(turtlebot3_tf_monitor src/turtlebot3_tf_monitor.cpp)
 add_executable(turtle_spawn src/turtle_spawn.cpp)
 add_executable(turtle_tf2_broadcaster src/turtle_tf2_broadcaster.cpp)
 add_executable(turtle_tf2_listener src/turtle_tf2_listener.cpp)
+add_executable(multi_goal_navigation src/multi_goal_navigation.cpp)
 
 ament_target_dependencies(hello_world_node rclcpp)
 ament_target_dependencies(hello_world_1Hz rclcpp)
@@ -69,6 +72,7 @@ ament_target_dependencies(turtlebot3_tf_monitor rclcpp geometry_msgs tf2 tf2_ros
 ament_target_dependencies(turtle_spawn rclcpp turtlesim)
 ament_target_dependencies(turtle_tf2_broadcaster rclcpp tf2 tf2_ros turtlesim geometry_msgs)
 ament_target_dependencies(turtle_tf2_listener rclcpp tf2 tf2_ros geometry_msgs)
+ament_target_dependencies(multi_goal_navigation rclcpp rclcpp_action nav2_msgs)
 
 target_link_libraries(laser_subscriber "${cpp_typesupport_target}")
 target_link_libraries(laser_publisher "${cpp_typesupport_target}")
@@ -97,6 +101,7 @@ install(TARGETS turtlebot3_tf_monitor DESTINATION lib/${PROJECT_NAME})
 install(TARGETS turtle_spawn DESTINATION lib/${PROJECT_NAME})
 install(TARGETS turtle_tf2_broadcaster DESTINATION lib/${PROJECT_NAME})
 install(TARGETS turtle_tf2_listener DESTINATION lib/${PROJECT_NAME})
+install(TARGETS multi_goal_navigation DESTINATION lib/${PROJECT_NAME})
 
 install(PROGRAMS scripts/hello.py DESTINATION lib/${PROJECT_NAME})
 
